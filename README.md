@@ -4,6 +4,9 @@ A professional Laravel package that automatically converts HTTP query parameters
 
 Instead of writing manual filtering logic in controllers, simply write:
 
+![Products list with filter buttons and results table](docs/images/demo-screenshot.png)
+*Screenshot: Products page with quick filter links (All, Price > 100, Search, Category, Sort, etc.) and a table displaying filtered results.*
+
 ```php
 Product::filter()->get();
 ```
@@ -68,6 +71,9 @@ class ProductController extends Controller
 ```
 
 That's it! Your API now supports automatic filtering from query parameters.
+
+![Before vs After: Manual filtering code vs single line with Smart Filter](docs/images/before-after.png)
+*Before/After: Compare verbose manual filtering logic in controllers vs. the single-line `Product::filter()->paginate()` approach.*
 
 ## Supported Filter Types
 
@@ -179,6 +185,9 @@ For debug metadata with pagination, use `filterAndPaginate()`:
 return Product::filterAndPaginate();
 ```
 
+![Debug mode response showing filters_applied and sorting metadata](docs/images/debug-response.png)
+*Debug mode: API response with `filters_applied` and `sorting` metadata when `?debug=true` is used.*
+
 ## Configuration
 
 Publish the config file and customize:
@@ -250,6 +259,9 @@ The package follows clean architecture with separated responsibilities:
 - **QueryParser** - Parses HTTP query parameters into structured filter data
 - **FilterBuilder** - Applies parsed filters to Eloquent queries
 - **QueryDebugger** - Records and outputs applied filters for debugging
+
+![Architecture flow: HTTP Request → QueryParser → FilterBuilder → Eloquent](docs/images/architecture-flow.png)
+*Architecture: Request with query params flows through QueryParser, FilterBuilder, and into Eloquent.*
 
 ## Facade (Optional)
 
